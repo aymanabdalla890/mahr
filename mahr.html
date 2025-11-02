@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ماهر الكرتوني 😂</title>
+  <style>
+    :root{
+      --bg:#fef8e4;
+      --card:#fff;
+      --accent:#ffb703;
+      --text:#111827;
+      --muted:#6b7280;
+    }
+    *{box-sizing:border-box;font-family: system-ui,"Tajawal","Noto Sans Arabic",sans-serif;}
+    body{
+      margin:0;
+      background:radial-gradient(circle at top,#fff7d1,#fef8e4);
+      min-height:100vh;
+    }
+    .topbar{
+      background:#fff;
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      border-bottom:1px solid rgba(0,0,0,.05);
+      position:sticky;
+      top:0;
+      z-index:2;
+    }
+    .avatar{
+      width:50px;height:50px;border-radius:999px;
+      background:linear-gradient(135deg,#ff9100,#ff0066);
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:700;font-size:22px;
+      box-shadow:0 6px 25px rgba(255,98,0,.5);
+    }
+    .title-area{
+      display:flex;flex-direction:column;
+    }
+    .title-area small{color:var(--muted);font-size:12px}
+    .main{
+      padding:18px 16px 30px;
+      max-width:600px;
+      margin:0 auto;
+    }
+    .card{
+      background:var(--card);
+      border-radius:18px;
+      padding:16px 16px 14px;
+      box-shadow:0 10px 30px rgba(0,0,0,.04);
+      margin-bottom:14px;
+    }
+    .cartoon{
+      width:120px;
+      height:auto;
+      display:block;
+      margin:0 auto 12px;
+      animation:bounce 1.4s infinite;
+    }
+    @keyframes bounce {
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-8px)}
+    }
+    .funny-line{
+      font-size:15px;
+      line-height:1.6;
+      text-align:center;
+    }
+    .btns{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top:14px;
+    }
+    button{
+      border:none;
+      border-radius:14px;
+      padding:9px 14px;
+      font-weight:600;
+      cursor:pointer;
+      font-size:14px;
+    }
+    .primary{
+      background:var(--accent);
+      color:#111;
+      box-shadow:0 10px 20px rgba(255,183,3,.35);
+    }
+    .jokes{
+      display:grid;
+      gap:10px;
+    }
+    .joke{
+      background:#fff3d1;
+      border-radius:14px;
+      padding:10px 12px;
+      font-size:14px;
+    }
+    .footer{
+      text-align:center;
+      font-size:12px;
+      color:#999;
+      margin-top:20px;
+      margin-bottom:15px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="avatar">م</div>
+    <div class="title-area">
+      <strong>ماهر الكرتوني 😂</strong>
+      <small>“الضحكة علينا... بس عن جد!”</small>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="card">
+      <!-- صورة كرتونية مضحكة -->
+      <img class="cartoon" src="https://i.imgur.com/7v7j5vO.png" alt="ماهر الكرتوني يضحك" />
+      <h1 style="text-align:center;">أهلاً أنا ماهر 😎</h1>
+      <p class="funny-line">أنا كرتوني رسمي 😆 بحب الضحك، وبخاف من الواجبات المدرسية!</p>
+      <div class="btns">
+        <button class="primary" onclick="sayJoke()">قول نكتة 😂</button>
+        <button class="primary" onclick="dance()">رقّص ماهر 🕺</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-bottom:10px;">آخر النكت 😅</h2>
+      <div class="jokes" id="jokes-box">
+        <div class="joke">🟡 ماهر سأل الذكاء الاصطناعي: بتضحك؟ ردّ عليه: بس لما تشغّلني 😂</div>
+      </div>
+    </section>
+
+    <p class="footer">© صنع بحب وتهريج بواسطة ماهر الكرتوني 😜</p>
+  </main>
+
+  <script>
+    const jokes = [
+      "مرة ماهر راح على الجيم... وقف قدام المراية وقال: عضلاتي وين راحن؟ 😂",
+      "ماهر حاول يعمل دايت، بس الكبة نادتو باسمُه 😭",
+      "خبر عاجل: ماهر اكتشف إنو النوم أهم من كل الخطط 💀",
+      "ماهر كتب '😂' بدل واجبه المدرسي، والمدرس كتبله '😡'"
+    ];
+    function sayJoke(){
+      const box = document.getElementById('jokes-box');
+      const random = jokes[Math.floor(Math.random()*jokes.length)];
+      const el = document.createElement('div');
+      el.className = 'joke';
+      el.textContent = "🟡 " + random;
+      box.prepend(el);
+    }
+    function dance(){
+      const img = document.querySelector('.cartoon');
+      img.style.animation = 'shake 0.4s infinite';
+      setTimeout(()=>img.style.animation='bounce 1.4s infinite',2000);
+    }
+  </script>
+
+  <style>
+    @keyframes shake {
+      0%,100%{transform:rotate(0deg);}
+      25%{transform:rotate(5deg);}
+      50%{transform:rotate(-5deg);}
+      75%{transform:rotate(3deg);}
+    }
+  </style>
+</body>
+</html>
